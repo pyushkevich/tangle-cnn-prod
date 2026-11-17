@@ -1,6 +1,6 @@
 [project]
 name = "tangle-cnn"
-version = "0.98.4"
+version = "0.98.5"
 authors = [
   { name="Paul Yushkevich", email="pyushkevich@gmail.com" },
 ]
@@ -12,6 +12,7 @@ dependencies = [
     'torchvision>=0.7.0',
     'matplotlib',
     'openslide-python',
+    'openslide-bin',
     'SimpleITK',
     'parse',
     'Pillow',

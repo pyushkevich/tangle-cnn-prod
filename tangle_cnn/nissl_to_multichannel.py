@@ -16,8 +16,7 @@ import threading
 from .osl_worker import osl_worker, osl_read_chunk_from_queue
 
 # Deepcluster
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "deepcluster"))
-from .deepcluster.util import load_model
+from .deepcluster_model import load_model
 
 
 def run_model_on_window(model, W):

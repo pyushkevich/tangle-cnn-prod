@@ -50,6 +50,13 @@ class OpenSlideHistologyDataSource(HistologyDataSource):
                     sx = float(r[0]) / 1000.0
                     sy = float(r[0]) / 1000.0
 
+        # Fall back on the TIFF resolution tags (pixels per unit)
+        if (sx == 0.0 or sy == 0.0) and 'tiff.XResolution' in self._osl.properties:
+            mm_per_unit = {'centimeter': 10.0, 'inch': 25.4}.get(self._osl.properties.get('tiff.ResolutionUnit'))
+            if mm_per_unit is not None:
+                sx = mm_per_unit / float(self._osl.properties['tiff.XResolution'])
+                sy = mm_per_unit / float(self._osl.properties['tiff.YResolution'])
+
         # If there is no spacing, throw exception
         if sx == 0.0 or sy == 0.0:
             raise Exception('No spacing information in image')
